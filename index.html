@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LichStream</title>
+<meta name="description" content="LichStream - game trình duyệt phi lợi nhuận làm vì đam mê.">
+<link rel="canonical" href="https://nhquyetdev.github.io/">
+<meta property="og:title" content="LichStream">
+<meta property="og:url" content="https://nhquyetdev.github.io/">
+<meta name="theme-color" content="#0b0f0d">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5208229692269922" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#0b0f0d; --panel:#121915; --line:#24332b;
+  --text:#e8f0eb; --muted:#8fa298;
+  --green:#2ee68f; --pink:#ff5fa8; --gold:#ffd166;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--green);text-decoration:none}
+a:hover{color:var(--pink)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#bgfx{position:fixed;inset:0;pointer-events:none;z-index:0}
+main,footer{position:relative;z-index:1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px 20px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.logo{font:800 22px/1 var(--mono);background:linear-gradient(90deg,var(--green),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav ul{list-style:none;display:flex;gap:18px;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--muted);font-size:15px}
+.nav ul a:hover{color:var(--green)}
+
+/* hero */
+.hero{padding:70px 0 30px;text-align:center}
+.hero h1{font:800 clamp(34px,7vw,64px)/1.1 var(--mono);margin:0}
+.hero h1 .g{color:var(--green);text-shadow:0 0 24px rgba(46,230,143,.5)}
+.hero h1 .p{color:var(--pink);text-shadow:0 0 24px rgba(255,95,168,.5)}
+.hero p{color:var(--muted);margin:14px 0 0;font-size:18px}
+.stats{display:flex;justify-content:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 20px;min-width:120px}
+.stat b{display:block;font:800 26px/1.2 var(--mono);color:var(--green)}
+.stat:nth-child(2) b{color:var(--pink)}
+.stat:nth-child(3) b{color:var(--gold)}
+.stat span{font-size:13px;color:var(--muted)}
+
+h2.t{font:800 24px/1.2 var(--mono);margin:60px 0 20px;display:flex;align-items:center;gap:10px}
+h2.t::before{content:"";width:10px;height:10px;background:var(--pink);box-shadow:0 0 12px var(--pink);transform:rotate(45deg)}
+
+/* game cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.game{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.game:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 10px 30px -10px rgba(46,230,143,.4)}
+.game:nth-child(even):hover{border-color:var(--pink);box-shadow:0 10px 30px -10px rgba(255,95,168,.4)}
+.game h3{margin:0;font-size:18px;padding-right:44px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1;align-content:flex-start}
+.chip{font:600 12px/1 var(--mono);padding:5px 8px;border-radius:6px;background:#1a2520;color:var(--green)}
+.chip:nth-child(even){color:var(--pink)}
+.hot{position:absolute;top:16px;right:16px;font:700 11px/1 var(--mono);padding:5px 8px;border-radius:999px;color:#fff;background:linear-gradient(90deg,#ff4d6d,var(--pink));animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 14px var(--pink)}}
+.btns{display:flex;gap:8px}
+.btn{flex:1;text-align:center;white-space:nowrap;padding:9px 8px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;border:0;font-family:inherit}
+.btn.play{background:var(--green);color:#04140b}
+.btn.play:hover{background:var(--pink);color:#fff}
+.btn.open{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.open:hover{border-color:var(--pink);color:var(--pink)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:12px}
+.modal.on{display:flex}
+.modal .box{width:min(1100px,100%);height:min(760px,100%);background:var(--panel);border:1px solid var(--green);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.modal .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.modal .bar b{flex:1;font-family:var(--mono)}
+.modal .bar a,.modal .bar button{font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.modal .bar button:hover{border-color:var(--pink);color:var(--pink)}
+.modal iframe{flex:1;border:0;background:#000;width:100%}
+.modal .hint{font-size:12px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line)}
+.modal .hint:empty{display:none}
+
+/* boss */
+.arena{background:radial-gradient(500px 220px at 50% 100%,rgba(255,95,168,.15),transparent 70%),var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;user-select:none;-webkit-user-select:none;overflow:hidden;position:relative}
+.arena .top{display:flex;justify-content:space-between;font:700 14px var(--mono);color:var(--muted);flex-wrap:wrap;gap:8px}
+.arena .top b{color:var(--gold)}
+.bname{font:800 20px var(--mono);margin:14px 0 8px;color:var(--pink)}
+.hpbar{height:16px;border-radius:999px;background:#2a1520;border:1px solid #4a2234;overflow:hidden;max-width:420px;margin:0 auto}
+.hpbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff3d6e,var(--pink));transition:width .12s}
+.hptxt{font:600 13px var(--mono);color:var(--muted);margin-top:4px}
+#boss{width:200px;height:200px;margin:14px auto 0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#boss svg{width:100%;height:100%;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,95,168,.45))}
+#boss.hit svg{filter:brightness(2.2) drop-shadow(0 0 22px #fff);animation:shake .12s}
+#boss.dead svg{animation:die .5s forwards}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes shake{25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
+@keyframes die{to{transform:scale(.2) rotate(30deg);opacity:0}}
+.dmg{position:absolute;font:800 20px var(--mono);color:#fff;pointer-events:none;text-shadow:0 2px 0 #000;animation:up .8s forwards}
+.dmg.crit{color:var(--gold);font-size:28px}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.lvup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(11,15,13,.75);opacity:0;pointer-events:none;transition:opacity .2s}
+.lvup.on{opacity:1}
+.lvup b{font:900 clamp(30px,7vw,52px) var(--mono);color:var(--green);text-shadow:0 0 30px var(--green);animation:pop .5s}
+.lvup span{margin-top:6px}
+@keyframes pop{from{transform:scale(.4)}}
+.arena small{display:block;color:var(--muted);margin-top:10px}
+
+/* support */
+.support{display:flex;gap:14px;flex-wrap:wrap}
+.sbtn{flex:1;min-width:200px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:18px;transition:.15s}
+.sbtn svg{width:42px;height:auto;flex:none}
+.sbtn.kofi:hover{border-color:#ff5a16;box-shadow:0 0 24px -6px #ff5a16;color:var(--text)}
+.sbtn.yt:hover{border-color:#f00;box-shadow:0 0 24px -6px #f00;color:var(--text)}
+
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--muted)}
+.contact a{font:700 17px var(--mono)}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 20px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bgfx"></canvas>
+<canvas id="fx"></canvas>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="/">LichStream</a>
+    <ul>
+      <li><a href="#games">Game</a></li>
+      <li><a href="#boss-arena">Đánh boss</a></li>
+      <li><a href="#support">Ủng hộ</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+      <li><a href="/changelog.html">Changelog</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- homepage -->
+  <section class="hero">
+    <h1><span class="g">Game</span> làm vì <span class="p">đam mê</span></h1>
+    <p>Cảm ơn bạn đã ghé thăm!</p>
+    <div class="stats">
+      <div class="stat"><b id="sGames">0</b><span>game</span></div>
+      <div class="stat" id="viewBox" hidden><b id="sViews">0</b><span>lượt xem</span></div>
+      <div class="stat"><b id="sBoss">0</b><span>boss bạn đã hạ</span></div>
+    </div>
+  </section>
+
+  <!-- games -->
+  <h2 class="t" id="games">Dự án game</h2>
+  <div class="grid" id="grid"></div>
+
+  <!-- boss -->
+  <h2 class="t" id="boss-arena">Đánh boss</h2>
+  <div class="arena" id="arena">
+    <div class="top">
+      <span>Cấp: <b id="pLv">1</b></span>
+      <span>Sát thương: <b id="pDmg">8</b></span>
+      <span>Đã hạ: <b id="pKills">0</b></span>
+    </div>
+    <div class="bname" id="bName"></div>
+    <div class="hpbar"><i id="hp"></i></div>
+    <div class="hptxt" id="hpTxt"></div>
+    <div id="boss" role="button" aria-label="Đánh boss">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="bb" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#5b2a7a"/><stop offset="1" stop-color="#1c0d2a"/></radialGradient>
+          <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ff5fa8"/><stop offset="1" stop-color="#ff5fa800"/></radialGradient>
+        </defs>
+        <path d="M52 70 L38 22 L74 56Z M148 70 L162 22 L126 56Z" fill="#2ee68f"/>
+        <path d="M100 40c46 0 74 34 74 80 0 30-14 50-30 50-8 0-10-10-18-10s-10 12-26 12-18-12-26-12-10 10-18 10c-16 0-30-20-30-50 0-46 28-80 74-80z" fill="url(#bb)" stroke="#ff5fa8" stroke-width="3"/>
+        <ellipse cx="76" cy="100" rx="12" ry="9" fill="#2ee68f"/><ellipse cx="124" cy="100" rx="12" ry="9" fill="#2ee68f"/>
+        <ellipse cx="78" cy="101" rx="4" ry="6" fill="#06140b"/><ellipse cx="126" cy="101" rx="4" ry="6" fill="#06140b"/>
+        <path d="M82 128 q18 12 36 0" stroke="#ff5fa8" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M88 130 l4 8 4-7 M104 131 l4 7 4-8" stroke="#fff" stroke-width="2" fill="none"/>
+        <circle cx="100" cy="150" r="10" fill="url(#core)"/>
+      </svg>
+    </div>
+    <small>Bấm vào boss để tấn công</small>
+    <div class="lvup" id="lvup"><b>LEVEL UP!</b><span id="lvMsg"></span></div>
+  </div>
+
+  <!-- support -->
+  <h2 class="t" id="support">Ủng hộ</h2>
+  <div class="support">
+    <a class="sbtn kofi" href="https://ko-fi.com/lichstream" target="_blank" rel="noopener">
+      <svg viewBox="0 0 241 194" aria-hidden="true"><path d="M96.13 193.91C61.13 193.91 32.66 178.26 15.97 149.83 1.2 124.91 0 97.92 0 67.77 0 49.89 5.37 34.32 15.54 22.75 24.89 12.12 38.13 5.23 52.83 3.35 70.29 1.14 91.98.96 114.55.96c36.71 0 47.08.45 61.53 1.89 19.21 1.91 35.38 9.08 46.75 20.74 11.54 11.85 17.64 27.67 17.64 45.77V73c0 30.89-20.65 56.73-49.42 63.76-2.15 5.07-4.81 10.11-7.96 15.08l-.08.13c-10.14 15.67-33.96 41.95-79.61 41.95h-7.27z" fill="#fff"/><path d="M15.2 67.77c0-30.24 18.19-46.6 39.56-49.34 16.14-2.04 36.15-2.27 59.79-2.27 36.83 0 46.37.46 60.01 1.82 32.06 3.18 50.7 22.96 50.7 51.38V73c0 26.37-19.32 47.97-45.47 50.24-2.05 6.82-5.23 13.64-9.55 20.46-10 15.46-30.01 35.01-66.84 35.01h-7.27c-30.01 0-53.2-12.96-67.07-36.6C16.78 121.42 15.2 98.46 15.2 67.77" fill="#202020"/><path d="M32.25 67.99c0 29.33 1.82 48.19 11.36 65.7 10.91 20.23 30.69 27.96 53.2 27.96h7.05c29.55 0 43.88-14.32 51.84-26.82 3.86-6.37 7.27-13.41 9.09-22.28l1.36-5.68h8.18c18.19 0 33.88-14.77 33.88-33.65v-3.41c0-21.14-13.18-32.28-36.15-35.01-12.96-1.13-20.69-1.59-57.52-1.59-24.78 0-42.51.23-55.92 2.27-18.87 2.73-26.37 13.41-26.37 32.51" fill="#fff"/><path d="M166.16 83.68c0 2.73 2.05 4.78 5.68 4.78 11.6 0 17.96-6.6 17.96-17.51s-6.37-17.73-17.96-17.73c-3.64 0-5.68 2.05-5.68 4.78v25.68z" fill="#202020"/><path d="M54.53 82.32c0 13.41 7.5 25.01 17.05 34.1 6.37 6.14 16.37 12.51 23.19 16.6 2.05 1.14 4.09 1.82 6.37 1.82 2.73 0 5-.68 6.82-1.82 6.82-4.09 16.82-10.46 22.96-16.6 9.78-9.09 17.28-20.68 17.28-34.1 0-14.55-10.91-27.51-26.6-27.51-9.32 0-15.69 4.78-20.46 11.37-4.32-6.6-10.91-11.37-20.24-11.37-15.91 0-26.37 12.96-26.37 27.51" fill="#FF5A16"/></svg>
+      Ko-fi
+    </a>
+    <a class="sbtn yt" href="https://www.youtube.com/@LichStream" target="_blank" rel="noopener">
+      <svg viewBox="0 0 2500 1750" aria-hidden="true"><path d="M2448 273c-29-108-113-192-221-221C2032 0 1250 0 1250 0S468 0 273 52C165 81 81 165 52 273 0 468 0 875 0 875s0 407 52 602c29 108 113 192 221 221 195 52 977 52 977 52s782 0 977-52c108-29 192-113 221-221 52-195 52-602 52-602s0-407-52-602z" fill="#f00"/><path d="M1000 1250l650-375-650-375z" fill="#fff"/></svg>
+      YouTube
+    </a>
+  </div>
+
+  <!-- contact -->
+  <h2 class="t" id="contact">Liên hệ</h2>
+  <div class="contact">
+    Nếu có góp ý hay câu hỏi gì, gửi mail cho mình:<br>
+    <a href="mailto:nhquyet.work@gmail.com">nhquyet.work@gmail.com</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>2026 LichStream</span>
+    <nav>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/privacy.html">Quyền riêng tư</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="bar">
+      <b id="mTitle"></b>
+      <a id="mOpen" href="#" target="_blank" rel="noopener">Mở trang ↗</a>
+      <button id="mClose" type="button">Đóng ✕</button>
+    </div>
+    <iframe id="mFrame" title="Game" allow="fullscreen; autoplay; gamepad"></iframe>
+    <div class="hint" id="mHint"></div>
+  </div>
+</div>
+
+<script>
+// games
+const GAMES = [
+  { name: 'Bá Khí', url: 'https://nhquyetdev.github.io/ba-khi/', tags: ['leaderboard', 'pvp', 'idle'], hot: true },
+  { name: 'SLA Figures', url: 'https://nhquyetdev.github.io/SLA-figures/', tags: ['application', 'leaderboard'] },
+  { name: 'Clash: Twilight', url: 'https://clash-twilight.onrender.com/', tags: ['real time pvp'], slow: true },
+  { name: 'GodK', url: 'https://nhquyetdev.github.io/godk-game/', tags: ['leaderboard', 'idle'] },
+  { name: 'Eat or To Be Eaten', url: 'https://nhquyetdev.github.io/eat-or-to-be-eaten/', tags: ['leaderboard'] },
+  { name: 'Circle It', url: 'https://nhquyetdev.github.io/circle-it-html/', tags: ['leaderboard'] },
+  { name: 'Vova Run Run Run', url: 'https://nhquyetdev.github.io/vova-run-run-run/', tags: ['idle'] },
+  { name: 'Last Ember', url: 'https://nhquyetdev.github.io/last-ember/', tags: ['horror', 'coop'] },
+  { name: 'Twilight Minigame', url: 'https://nhquyetdev.github.io/twilight-minigame/', tags: ['test', 'coop'] },
+  { name: 'Allerias: The SungJinWoo', url: 'https://nhquyetdev.github.io/allerias-the-sungjinwoo/', tags: ['test', 'coop'] },
+];
+
+const grid = document.getElementById('grid');
+for (const g of GAMES) {
+  const card = document.createElement('div');
+  card.className = 'game';
+  card.innerHTML = `
+    <h3></h3>
+    <div class="chips"></div>
+    <div class="btns">
+      <button class="btn play" type="button">▶ Chơi</button>
+      <a class="btn open" target="_blank" rel="noopener">Mở trang ↗</a>
+    </div>`;
+  card.querySelector('h3').textContent = g.name;
+  card.querySelector('.open').href = g.url;
+  for (const t of g.tags) {
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.textContent = t;
+    card.querySelector('.chips').appendChild(chip);
+  }
+  if (g.hot) card.insertAdjacentHTML('beforeend', '<span class="hot">HOT</span>');
+  card.querySelector('.play').onclick = () => openGame(g);
+  grid.appendChild(card);
+}
+countUp(document.getElementById('sGames'), GAMES.length);
+
+function countUp(el, n) {
+  let i = 0;
+  const step = Math.max(1, Math.ceil(n / 30));
+  const t = setInterval(() => {
+    i = Math.min(n, i + step);
+    el.textContent = i.toLocaleString('vi-VN');
+    if (i >= n) clearInterval(t);
+  }, 30);
+}
+
+// modal
+const modal = document.getElementById('modal');
+const frame = document.getElementById('mFrame');
+
+function openGame(g) {
+  document.getElementById('mTitle').textContent = g.name;
+  document.getElementById('mOpen').href = g.url;
+  document.getElementById('mHint').textContent = g.slow ? 'Server cần khoảng 30s để khởi động. Không hiện thì bấm "Mở trang ↗".' : '';
+  frame.src = g.url;
+  modal.classList.add('on');
+}
+function closeGame() {
+  modal.classList.remove('on');
+  frame.src = 'about:blank';
+}
+document.getElementById('mClose').onclick = closeGame;
+modal.addEventListener('click', e => { if (e.target === modal) closeGame(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeGame(); });
+
+// views
+// điền link Firebase Realtime Database vào đây, để trống thì ẩn ô lượt xem
+const DB_URL = '';
+
+if (DB_URL) {
+  const counted = sessionStorage.getItem('ls_viewed');
+  const req = counted
+    ? fetch(DB_URL + '/views/count.json')
+    : fetch(DB_URL + '/views/count.json', { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) });
+  req.then(r => r.json()).then(n => {
+    if (typeof n !== 'number') return;
+    sessionStorage.setItem('ls_viewed', '1');
+    document.getElementById('viewBox').hidden = false;
+    countUp(document.getElementById('sViews'), n);
+  }).catch(() => {});
+}
+
+// aura
+const fx = document.getElementById('fx'), fctx = fx.getContext('2d');
+const bg = document.getElementById('bgfx'), bctx = bg.getContext('2d');
+let W, H;
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  for (const c of [fx, bg]) {
+    c.width = W * dpr; c.height = H * dpr;
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+}
+resize();
+addEventListener('resize', resize);
+
+const COLORS = ['46,230,143', '255,95,168', '255,209,102'];
+const parts = [];
+let mx = -999, my = -999;
+
+function spawn(x, y, n, speed) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = Math.random() * speed;
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 0.4, life: 1, r: 2 + Math.random() * 3, c: COLORS[Math.random() * 3 | 0] });
+  }
+}
+addEventListener('pointermove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (e.pointerType === 'mouse') spawn(mx, my, 2, 1.2);
+});
+addEventListener('pointerdown', e => spawn(e.clientX, e.clientY, 14, 3.5));
+
+const stars = Array.from({ length: 60 }, () => ({
+  x: Math.random(), y: Math.random(), speed: Math.random() * 0.4 + 0.1,
+  r: Math.random() * 1.6 + 0.4, c: COLORS[Math.random() * 2 | 0]
+}));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = performance.now();
+
+function loop(now) {
+  const dt = Math.min((now - last) / 16.67, 3);
+  last = now;
+
+  bctx.clearRect(0, 0, W, H);
+  for (const s of stars) {
+    if (!still) {
+      s.y -= s.speed * dt / H * 2;
+      if (s.y < 0) { s.y = 1; s.x = Math.random(); }
+    }
+    bctx.fillStyle = `rgba(${s.c},.5)`;
+    bctx.beginPath(); bctx.arc(s.x * W, s.y * H, s.r, 0, 7); bctx.fill();
+  }
+
+  fctx.clearRect(0, 0, W, H);
+  if (mx > -999) {
+    const glow = fctx.createRadialGradient(mx, my, 0, mx, my, 60);
+    glow.addColorStop(0, 'rgba(46,230,143,.18)');
+    glow.addColorStop(0.5, 'rgba(255,95,168,.08)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    fctx.fillStyle = glow;
+    fctx.fillRect(mx - 60, my - 60, 120, 120);
+  }
+  fctx.globalCompositeOperation = 'lighter';
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= 0.02 * dt; p.life -= 0.025 * dt;
+    if (p.life <= 0) { parts.splice(i, 1); continue; }
+    fctx.fillStyle = `rgba(${p.c},${p.life})`;
+    fctx.beginPath(); fctx.arc(p.x, p.y, p.r * p.life, 0, 7); fctx.fill();
+  }
+  fctx.globalCompositeOperation = 'source-over';
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// boss
+const NAMES = ['Slime Bóng Tối', 'Quỷ Lửa', 'Golem Đá', 'Nhện Độc', 'Hồn Ma Băng', 'Rồng Đen', 'Ma Vương Sấm', 'Lich Vương'];
+const $ = id => document.getElementById(id);
+let st = { lv: 1, kills: 0, hp: 50, max: 50 };
+try {
+  const saved = JSON.parse(localStorage.getItem('ls_boss'));
+  if (saved && saved.lv) st = saved;
+} catch (e) {}
+
+const save = () => { try { localStorage.setItem('ls_boss', JSON.stringify(st)); } catch (e) {} };
+const dmg = () => 5 + st.lv * 3;
+const bossHp = kills => Math.round(50 * Math.pow(1.35, kills));
+let busy = false;
+
+function render() {
+  $('pLv').textContent = st.lv;
+  $('pDmg').textContent = dmg();
+  $('pKills').textContent = st.kills;
+  $('sBoss').textContent = st.kills;
+  $('bName').textContent = NAMES[st.kills % NAMES.length] + ' · Lv.' + (st.kills + 1);
+  $('hp').style.width = (st.hp / st.max * 100) + '%';
+  $('hpTxt').textContent = st.hp.toLocaleString('vi-VN') + ' / ' + st.max.toLocaleString('vi-VN');
+  $('boss').style.filter = `hue-rotate(${(st.kills * 47) % 360}deg)`;
+}
+render();
+
+const bossEl = $('boss'), arena = $('arena');
+bossEl.addEventListener('pointerdown', e => {
+  if (busy) return;
+  const crit = Math.random() < 0.15;
+  const d = Math.round(dmg() * (crit ? 2.5 : 1) * (0.85 + Math.random() * 0.3));
+  st.hp = Math.max(0, st.hp - d);
+
+  // số damage bay lên
+  const box = arena.getBoundingClientRect();
+  const num = document.createElement('div');
+  num.className = 'dmg' + (crit ? ' crit' : '');
+  num.textContent = (crit ? 'CRIT ' : '-') + d;
+  num.style.left = (e.clientX - box.left - 20) + 'px';
+  num.style.top = (e.clientY - box.top - 30) + 'px';
+  arena.appendChild(num);
+  setTimeout(() => num.remove(), 800);
+
+  bossEl.classList.remove('hit');
+  void bossEl.offsetWidth;
+  bossEl.classList.add('hit');
+  setTimeout(() => bossEl.classList.remove('hit'), 120);
+  if (navigator.vibrate) navigator.vibrate(crit ? 25 : 10);
+
+  if (st.hp <= 0) killBoss(e.clientX, e.clientY);
+  else { render(); save(); }
+});
+
+function killBoss(x, y) {
+  busy = true;
+  spawn(x, y, 60, 6);
+  bossEl.classList.add('dead');
+  st.kills++;
+  st.lv++;
+  st.max = bossHp(st.kills);
+  st.hp = st.max;
+  save();
+  $('lvMsg').textContent = `Bạn lên cấp ${st.lv}! Nhưng ${NAMES[st.kills % NAMES.length]} còn mạnh hơn...`;
+  setTimeout(() => $('lvup').classList.add('on'), 300);
+  setTimeout(() => {
+    $('lvup').classList.remove('on');
+    bossEl.classList.remove('dead');
+    render();
+    busy = false;
+  }, 1700);
+}
+</script>
+</body>
+</html>
