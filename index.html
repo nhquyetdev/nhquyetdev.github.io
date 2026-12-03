@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LichStream</title>
-<meta name="description" content="LichStream - game trình duyệt phi lợi nhuận làm vì đam mê.">
+<meta name="description" content="LichStream - non-profit browser games made for fun.">
 <link rel="canonical" href="https://nhquyetdev.github.io/">
 <meta property="og:title" content="LichStream">
 <meta property="og:url" content="https://nhquyetdev.github.io/">
@@ -34,6 +34,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,15,13,.85);backdrop-f
 .nav ul{list-style:none;display:flex;gap:18px;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
 .nav ul a{color:var(--muted);font-size:15px}
 .nav ul a:hover{color:var(--green)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:700 13px var(--mono);padding:5px 9px;cursor:pointer}
+.lang button.on{background:var(--green);color:#04140b}
 
 /* hero */
 .hero{padding:70px 0 30px;text-align:center}
@@ -130,43 +133,44 @@ footer a{color:var(--muted)}
   <div class="nav">
     <a class="logo" href="/">LichStream</a>
     <ul>
-      <li><a href="#games">Game</a></li>
-      <li><a href="#boss-arena">Đánh boss</a></li>
-      <li><a href="#support">Ủng hộ</a></li>
-      <li><a href="#contact">Liên hệ</a></li>
+      <li><a href="#games" data-i18n="navGames">Games</a></li>
+      <li><a href="#boss-arena" data-i18n="navBoss">Boss fight</a></li>
+      <li><a href="#support" data-i18n="navSupport">Support</a></li>
+      <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       <li><a href="/changelog.html">Changelog</a></li>
     </ul>
+    <div class="lang"><button data-lang="en" type="button">EN</button><button data-lang="vi" type="button">VI</button></div>
   </div>
 </header>
 
 <main class="wrap">
   <!-- homepage -->
   <section class="hero">
-    <h1><span class="g">Game</span> làm vì <span class="p">đam mê</span></h1>
-    <p>Cảm ơn bạn đã ghé thăm!</p>
+    <h1 data-i18n-html="heroTitle"><span class="g">Games</span> made for <span class="p">fun</span></h1>
+    <p data-i18n="heroThanks">Thanks for stopping by!</p>
     <div class="stats">
-      <div class="stat"><b id="sGames">0</b><span>game</span></div>
-      <div class="stat" id="viewBox" hidden><b id="sViews">0</b><span>lượt xem</span></div>
-      <div class="stat"><b id="sBoss">0</b><span>boss bạn đã hạ</span></div>
+      <div class="stat"><b id="sGames">0</b><span data-i18n="statGames">games</span></div>
+      <div class="stat" id="viewBox" hidden><b id="sViews">0</b><span data-i18n="statViews">views</span></div>
+      <div class="stat"><b id="sBoss">0</b><span data-i18n="statBoss">bosses defeated</span></div>
     </div>
   </section>
 
   <!-- games -->
-  <h2 class="t" id="games">Dự án game</h2>
+  <h2 class="t" id="games" data-i18n="titleGames">Projects</h2>
   <div class="grid" id="grid"></div>
 
   <!-- boss -->
-  <h2 class="t" id="boss-arena">Đánh boss</h2>
+  <h2 class="t" id="boss-arena" data-i18n="navBoss">Boss fight</h2>
   <div class="arena" id="arena">
     <div class="top">
-      <span>Cấp: <b id="pLv">1</b></span>
-      <span>Sát thương: <b id="pDmg">8</b></span>
-      <span>Đã hạ: <b id="pKills">0</b></span>
+      <span><span data-i18n="level">Level</span>: <b id="pLv">1</b></span>
+      <span><span data-i18n="damage">Damage</span>: <b id="pDmg">8</b></span>
+      <span><span data-i18n="kills">Defeated</span>: <b id="pKills">0</b></span>
     </div>
     <div class="bname" id="bName"></div>
     <div class="hpbar"><i id="hp"></i></div>
     <div class="hptxt" id="hpTxt"></div>
-    <div id="boss" role="button" aria-label="Đánh boss">
+    <div id="boss" role="button" aria-label="Boss">
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <defs>
           <radialGradient id="bb" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#5b2a7a"/><stop offset="1" stop-color="#1c0d2a"/></radialGradient>
@@ -181,12 +185,12 @@ footer a{color:var(--muted)}
         <circle cx="100" cy="150" r="10" fill="url(#core)"/>
       </svg>
     </div>
-    <small>Bấm vào boss để tấn công</small>
+    <small data-i18n="tapHint">Tap the boss to attack</small>
     <div class="lvup" id="lvup"><b>LEVEL UP!</b><span id="lvMsg"></span></div>
   </div>
 
   <!-- support -->
-  <h2 class="t" id="support">Ủng hộ</h2>
+  <h2 class="t" id="support" data-i18n="navSupport">Support</h2>
   <div class="support">
     <a class="sbtn kofi" href="https://ko-fi.com/lichstream" target="_blank" rel="noopener">
       <svg viewBox="0 0 241 194" aria-hidden="true"><path d="M96.13 193.91C61.13 193.91 32.66 178.26 15.97 149.83 1.2 124.91 0 97.92 0 67.77 0 49.89 5.37 34.32 15.54 22.75 24.89 12.12 38.13 5.23 52.83 3.35 70.29 1.14 91.98.96 114.55.96c36.71 0 47.08.45 61.53 1.89 19.21 1.91 35.38 9.08 46.75 20.74 11.54 11.85 17.64 27.67 17.64 45.77V73c0 30.89-20.65 56.73-49.42 63.76-2.15 5.07-4.81 10.11-7.96 15.08l-.08.13c-10.14 15.67-33.96 41.95-79.61 41.95h-7.27z" fill="#fff"/><path d="M15.2 67.77c0-30.24 18.19-46.6 39.56-49.34 16.14-2.04 36.15-2.27 59.79-2.27 36.83 0 46.37.46 60.01 1.82 32.06 3.18 50.7 22.96 50.7 51.38V73c0 26.37-19.32 47.97-45.47 50.24-2.05 6.82-5.23 13.64-9.55 20.46-10 15.46-30.01 35.01-66.84 35.01h-7.27c-30.01 0-53.2-12.96-67.07-36.6C16.78 121.42 15.2 98.46 15.2 67.77" fill="#202020"/><path d="M32.25 67.99c0 29.33 1.82 48.19 11.36 65.7 10.91 20.23 30.69 27.96 53.2 27.96h7.05c29.55 0 43.88-14.32 51.84-26.82 3.86-6.37 7.27-13.41 9.09-22.28l1.36-5.68h8.18c18.19 0 33.88-14.77 33.88-33.65v-3.41c0-21.14-13.18-32.28-36.15-35.01-12.96-1.13-20.69-1.59-57.52-1.59-24.78 0-42.51.23-55.92 2.27-18.87 2.73-26.37 13.41-26.37 32.51" fill="#fff"/><path d="M166.16 83.68c0 2.73 2.05 4.78 5.68 4.78 11.6 0 17.96-6.6 17.96-17.51s-6.37-17.73-17.96-17.73c-3.64 0-5.68 2.05-5.68 4.78v25.68z" fill="#202020"/><path d="M54.53 82.32c0 13.41 7.5 25.01 17.05 34.1 6.37 6.14 16.37 12.51 23.19 16.6 2.05 1.14 4.09 1.82 6.37 1.82 2.73 0 5-.68 6.82-1.82 6.82-4.09 16.82-10.46 22.96-16.6 9.78-9.09 17.28-20.68 17.28-34.1 0-14.55-10.91-27.51-26.6-27.51-9.32 0-15.69 4.78-20.46 11.37-4.32-6.6-10.91-11.37-20.24-11.37-15.91 0-26.37 12.96-26.37 27.51" fill="#FF5A16"/></svg>
@@ -199,9 +203,9 @@ footer a{color:var(--muted)}
   </div>
 
   <!-- contact -->
-  <h2 class="t" id="contact">Liên hệ</h2>
+  <h2 class="t" id="contact" data-i18n="navContact">Contact</h2>
   <div class="contact">
-    Nếu có góp ý hay câu hỏi gì, gửi mail cho mình:<br>
+    <span data-i18n="contactText">Feedback or questions? Just send me an email:</span><br>
     <a href="mailto:nhquyet.work@gmail.com">nhquyet.work@gmail.com</a>
   </div>
 </main>
@@ -211,7 +215,7 @@ footer a{color:var(--muted)}
     <span>2026 LichStream</span>
     <nav>
       <a href="/changelog.html">Changelog</a>
-      <a href="/privacy.html">Quyền riêng tư</a>
+      <a href="/privacy.html" data-i18n="privacy">Privacy</a>
     </nav>
   </div>
 </footer>
@@ -220,8 +224,8 @@ footer a{color:var(--muted)}
   <div class="box">
     <div class="bar">
       <b id="mTitle"></b>
-      <a id="mOpen" href="#" target="_blank" rel="noopener">Mở trang ↗</a>
-      <button id="mClose" type="button">Đóng ✕</button>
+      <a id="mOpen" href="#" target="_blank" rel="noopener" data-i18n="open">Open ↗</a>
+      <button id="mClose" type="button" data-i18n="close">Close ✕</button>
     </div>
     <iframe id="mFrame" title="Game" allow="fullscreen; autoplay; gamepad"></iframe>
     <div class="hint" id="mHint"></div>
@@ -229,6 +233,57 @@ footer a{color:var(--muted)}
 </div>
 
 <script>
+// lang
+// muốn thêm ngôn ngữ: copy cả khối en, đổi tên (vd ja) và dịch, rồi thêm nút <button data-lang="ja">JA</button>
+const LANG = {
+  en: {
+    navGames: 'Games', navBoss: 'Boss fight', navSupport: 'Support', navContact: 'Contact',
+    heroTitle: '<span class="g">Games</span> made for <span class="p">fun</span>',
+    heroThanks: 'Thanks for stopping by!',
+    statGames: 'games', statViews: 'views', statBoss: 'bosses defeated',
+    titleGames: 'Projects',
+    play: '▶ Play', open: 'Open ↗', close: 'Close ✕',
+    slowHint: 'The server takes about 30s to wake up. If nothing shows, click "Open ↗".',
+    level: 'Level', damage: 'Damage', kills: 'Defeated', tapHint: 'Tap the boss to attack',
+    lvMsg: (lv, name) => `You reached level ${lv}! But ${name} is even stronger...`,
+    bosses: ['Shadow Slime', 'Fire Imp', 'Stone Golem', 'Venom Spider', 'Frost Wraith', 'Black Dragon', 'Thunder Lord', 'Lich King'],
+    contactText: 'Feedback or questions? Just send me an email:',
+    privacy: 'Privacy',
+  },
+  vi: {
+    navGames: 'Game', navBoss: 'Đánh boss', navSupport: 'Ủng hộ', navContact: 'Liên hệ',
+    heroTitle: '<span class="g">Game</span> làm vì <span class="p">đam mê</span>',
+    heroThanks: 'Cảm ơn bạn đã ghé thăm!',
+    statGames: 'game', statViews: 'lượt xem', statBoss: 'boss bạn đã hạ',
+    titleGames: 'Dự án game',
+    play: '▶ Chơi', open: 'Mở trang ↗', close: 'Đóng ✕',
+    slowHint: 'Server cần khoảng 30s để khởi động. Không hiện thì bấm "Mở trang ↗".',
+    level: 'Cấp', damage: 'Sát thương', kills: 'Đã hạ', tapHint: 'Bấm vào boss để tấn công',
+    lvMsg: (lv, name) => `Bạn lên cấp ${lv}! Nhưng ${name} còn mạnh hơn...`,
+    bosses: ['Slime Bóng Tối', 'Quỷ Lửa', 'Golem Đá', 'Nhện Độc', 'Hồn Ma Băng', 'Rồng Đen', 'Ma Vương Sấm', 'Lich Vương'],
+    contactText: 'Nếu có góp ý hay câu hỏi gì, gửi mail cho mình:',
+    privacy: 'Quyền riêng tư',
+  },
+};
+
+let lang = 'en';
+let bossReady = false;
+try { const saved = localStorage.getItem('ls_lang'); if (LANG[saved]) lang = saved; } catch (e) {}
+const t = key => LANG[lang][key] ?? LANG.en[key];
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  if (bossReady) render();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem('ls_lang', lang); } catch (e) {}
+  applyLang();
+});
+
 // games
 const GAMES = [
   { name: 'Bá Khí', url: 'https://nhquyetdev.github.io/ba-khi/', tags: ['leaderboard', 'pvp', 'idle'], hot: true },
@@ -251,8 +306,8 @@ for (const g of GAMES) {
     <h3></h3>
     <div class="chips"></div>
     <div class="btns">
-      <button class="btn play" type="button">▶ Chơi</button>
-      <a class="btn open" target="_blank" rel="noopener">Mở trang ↗</a>
+      <button class="btn play" type="button" data-i18n="play">▶ Play</button>
+      <a class="btn open" target="_blank" rel="noopener" data-i18n="open">Open ↗</a>
     </div>`;
   card.querySelector('h3').textContent = g.name;
   card.querySelector('.open').href = g.url;
@@ -266,6 +321,7 @@ for (const g of GAMES) {
   card.querySelector('.play').onclick = () => openGame(g);
   grid.appendChild(card);
 }
+applyLang();
 countUp(document.getElementById('sGames'), GAMES.length);
 
 function countUp(el, n) {
@@ -285,7 +341,7 @@ const frame = document.getElementById('mFrame');
 function openGame(g) {
   document.getElementById('mTitle').textContent = g.name;
   document.getElementById('mOpen').href = g.url;
-  document.getElementById('mHint').textContent = g.slow ? 'Server cần khoảng 30s để khởi động. Không hiện thì bấm "Mở trang ↗".' : '';
+  document.getElementById('mHint').textContent = g.slow ? t('slowHint') : '';
   frame.src = g.url;
   modal.classList.add('on');
 }
@@ -391,7 +447,7 @@ function loop(now) {
 requestAnimationFrame(loop);
 
 // boss
-const NAMES = ['Slime Bóng Tối', 'Quỷ Lửa', 'Golem Đá', 'Nhện Độc', 'Hồn Ma Băng', 'Rồng Đen', 'Ma Vương Sấm', 'Lich Vương'];
+const bossName = k => t('bosses')[k % 8];
 const $ = id => document.getElementById(id);
 let st = { lv: 1, kills: 0, hp: 50, max: 50 };
 try {
@@ -409,12 +465,13 @@ function render() {
   $('pDmg').textContent = dmg();
   $('pKills').textContent = st.kills;
   $('sBoss').textContent = st.kills;
-  $('bName').textContent = NAMES[st.kills % NAMES.length] + ' · Lv.' + (st.kills + 1);
+  $('bName').textContent = bossName(st.kills) + ' · Lv.' + (st.kills + 1);
   $('hp').style.width = (st.hp / st.max * 100) + '%';
   $('hpTxt').textContent = st.hp.toLocaleString('vi-VN') + ' / ' + st.max.toLocaleString('vi-VN');
   $('boss').style.filter = `hue-rotate(${(st.kills * 47) % 360}deg)`;
 }
 render();
+bossReady = true;
 
 const bossEl = $('boss'), arena = $('arena');
 bossEl.addEventListener('pointerdown', e => {
@@ -452,7 +509,7 @@ function killBoss(x, y) {
   st.max = bossHp(st.kills);
   st.hp = st.max;
   save();
-  $('lvMsg').textContent = `Bạn lên cấp ${st.lv}! Nhưng ${NAMES[st.kills % NAMES.length]} còn mạnh hơn...`;
+  $('lvMsg').textContent = t('lvMsg')(st.lv, bossName(st.kills));
   setTimeout(() => $('lvup').classList.add('on'), 300);
   setTimeout(() => {
     $('lvup').classList.remove('on');

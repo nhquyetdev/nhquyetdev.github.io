@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chính sách quyền riêng tư · Privacy Policy | LichStream</title>
-<meta name="description" content="Chính sách quyền riêng tư của nhquyetdev.github.io: dữ liệu game, cookie, Google AdSense.">
+<title>Privacy Policy | LichStream</title>
+<meta name="description" content="Privacy policy for nhquyetdev.github.io: game data, cookies and Google AdSense.">
 <link rel="canonical" href="https://nhquyetdev.github.io/privacy.html">
 <meta name="theme-color" content="#0b0f0d">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5208229692269922" crossorigin="anonymous"></script>
@@ -16,12 +16,15 @@ a{color:var(--green);text-decoration:none} a:hover{color:var(--pink)}
 header{border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:20px;padding:12px 20px;max-width:1100px;margin:0 auto}
 .logo{font:800 22px/1 var(--mono);background:linear-gradient(90deg,var(--green),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav .back{margin-left:auto;color:var(--muted);font-size:15px}
+.nav .back{margin-left:auto;margin-right:6px;color:var(--muted);font-size:15px}
 main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
 h1{font-size:28px;margin:0 0 6px}
 h2{font-size:19px;margin:30px 0 8px;color:var(--pink)}
 .muted{color:var(--muted);font-size:14px}
 hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:700 13px var(--mono);padding:5px 9px;cursor:pointer}
+.lang button.on{background:var(--green);color:#04140b}
 footer{border-top:1px solid var(--line);padding:26px 20px;color:var(--muted);font-size:14px;text-align:center}
 </style>
 </head>
@@ -29,11 +32,38 @@ footer{border-top:1px solid var(--line);padding:26px 20px;color:var(--muted);fon
 <header>
   <div class="nav">
     <a class="logo" href="/">LichStream</a>
-    <a class="back" href="/">← Trang chủ</a>
+    <a class="back" href="/" data-i18n="home">← Home</a>
+    <div class="lang"><button data-lang="en" type="button">EN</button><button data-lang="vi" type="button">VI</button></div>
   </div>
 </header>
 
 <main>
+  <section data-show="en">
+  <h1>Privacy Policy</h1>
+  <p class="muted">Applies to nhquyetdev.github.io and the games on it · Updated: 4 Dec 2026</p>
+
+  <h2>1. Game data</h2>
+  <p>Your progress (titles, stats, settings…) is stored in your own browser (localStorage) and is not sent to our servers. Clearing your browser data deletes it.</p>
+  <p>In multiplayer rooms and leaderboards the game sends the display name you choose and in-game information (title, level, character position) to Google Firebase so other players can see it. No account, email or phone number is collected. Please don't use your real name or personal details as a display name. The home page may count total page views; this is a single shared number not linked to you.</p>
+
+  <h2>2. Cookies and advertising (Google AdSense)</h2>
+  <p>This site shows ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
+  <p>You may opt out of personalised advertising in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>. Visitors from the EEA, the UK and Switzerland are asked for consent before personalised ads are shown.</p>
+
+  <h2>3. Hosting</h2>
+  <p>This site is hosted on GitHub Pages, which may log visitors' IP addresses for security purposes under GitHub's privacy statement.</p>
+
+  <h2>4. Children</h2>
+  <p>We do not knowingly collect personal information from children under 13. If you believe a child has entered personal information as a display name, contact us and we will remove it.</p>
+
+  <h2>5. Your rights &amp; changes</h2>
+  <p>You can ask us to remove your display name and score from leaderboards at any time. This policy may change; the latest update date is shown at the top.</p>
+
+  <h2>6. Contact</h2>
+  <p><a href="mailto:nhquyet.work@gmail.com">nhquyet.work@gmail.com</a></p>
+  </section>
+
+  <section data-show="vi" hidden>
   <h1>Chính sách quyền riêng tư</h1>
   <p class="muted">Áp dụng cho nhquyetdev.github.io và các game trên trang này · Cập nhật: 04/12/2026</p>
 
@@ -59,33 +89,30 @@ footer{border-top:1px solid var(--line);padding:26px 20px;color:var(--muted);fon
 
   <h2>6. Liên hệ</h2>
   <p><a href="mailto:nhquyet.work@gmail.com">nhquyet.work@gmail.com</a></p>
-
-  <hr>
-
-  <h1>Privacy Policy</h1>
-  <p class="muted">Applies to nhquyetdev.github.io and the games on it · Updated: 4 Dec 2026</p>
-
-  <h2>1. Game data</h2>
-  <p>Your progress (titles, stats, settings…) is stored in your own browser (localStorage) and is not sent to our servers. Clearing your browser data deletes it.</p>
-  <p>In multiplayer rooms and leaderboards the game sends the display name you choose and in-game information (title, level, character position) to Google Firebase so other players can see it. No account, email or phone number is collected. Please don't use your real name or personal details as a display name. The home page may count total page views; this is a single shared number not linked to you.</p>
-
-  <h2>2. Cookies and advertising (Google AdSense)</h2>
-  <p>This site shows ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
-  <p>You may opt out of personalised advertising in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, or opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>. Visitors from the EEA, the UK and Switzerland are asked for consent before personalised ads are shown.</p>
-
-  <h2>3. Hosting</h2>
-  <p>This site is hosted on GitHub Pages, which may log visitors' IP addresses for security purposes under GitHub's privacy statement.</p>
-
-  <h2>4. Children</h2>
-  <p>We do not knowingly collect personal information from children under 13. If you believe a child has entered personal information as a display name, contact us and we will remove it.</p>
-
-  <h2>5. Your rights &amp; changes</h2>
-  <p>You can ask us to remove your display name and score from leaderboards at any time. This policy may change; the latest update date is shown at the top.</p>
-
-  <h2>6. Contact</h2>
-  <p><a href="mailto:nhquyet.work@gmail.com">nhquyet.work@gmail.com</a></p>
+  </section>
 </main>
 
 <footer>2026 LichStream</footer>
+<script>
+// lang
+const LANG = {
+  en: { home: '← Home' },
+  vi: { home: '← Trang chủ' },
+};
+let lang = 'en';
+try { const saved = localStorage.getItem('ls_lang'); if (LANG[saved]) lang = saved; } catch (e) {}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = (LANG[lang] || LANG.en)[el.dataset.i18n]; });
+  document.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== lang; });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem('ls_lang', lang); } catch (e) {}
+  applyLang();
+});
+applyLang();
+</script>
 </body>
 </html>
